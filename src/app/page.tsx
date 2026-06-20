@@ -826,17 +826,65 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="text-center flex flex-col items-center justify-center space-y-8 mt-12">
-             <div className="flex items-center space-x-3 text-slate-500">
-               <span className="h-px w-8 bg-slate-300" />
-               <p className="font-body text-sm italic">Full team profiles available upon request</p>
-               <span className="h-px w-8 bg-slate-300" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-x-12 gap-y-16 mt-24 max-w-6xl mx-auto">
+            {[
+              {
+                name: "Anthony Theuma",
+                role: "CEO, PhD",
+                bio: "Business Developer and Project Manager with over 25 years of experience managing multimillion based projects.",
+                image: "/anthon.jpeg"
+              },
+              {
+                name: "Nadia Theuma",
+                role: "Director, PhD",
+                bio: "Director Tourism Portfolio with over 25 years of experience managing sustainable tourism projects.",
+                image: "/nadia.jpeg"
+              },
+              {
+                name: "Muhammad Zahid",
+                role: "Fund Manager",
+                bio: "CIMA, CPA, CFA Investment Foundations with over 15 years of investment experience based in Sliema, Malta.",
+                image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=800&auto=format&fit=crop"
+              }
+            ].map((member, idx) => (
+              <div key={idx} className="group">
+                <div className="relative aspect-[4/5] mb-8 overflow-hidden bg-white shadow-2xl border-b-4 border-brand-gold">
+                  <img 
+                    src={member.image} 
+                    alt={member.name} 
+                    className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-1000 scale-100 group-hover:scale-105" 
+                  />
+                  <div className="absolute inset-0 bg-brand-navy/10 group-hover:bg-transparent transition-colors duration-500" />
+                  
+                  {/* Decorative Elements */}
+                  <div className="absolute top-6 right-6 w-10 h-10 border-t border-r border-white/30 z-10 opacity-0 group-hover:opacity-100 transition-all duration-700" />
+                  <div className="absolute bottom-6 left-6 w-10 h-10 border-b border-l border-white/30 z-10 opacity-0 group-hover:opacity-100 transition-all duration-700" />
+                </div>
+                
+                <div className="space-y-4">
+                  <div>
+                    <h3 className="text-2xl font-heading text-brand-navy tracking-tight">{member.name}</h3>
+                    <p className="text-brand-gold text-[10px] tracking-[0.3em] uppercase font-bold mt-1">{member.role}</p>
+                  </div>
+                  <p className="text-slate-500 text-sm font-body leading-relaxed border-l-2 border-slate-100 pl-4 group-hover:border-brand-gold transition-colors duration-500">
+                    {member.bio}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="text-center flex flex-col items-center justify-center space-y-8 mt-24">
+             <div className="flex items-center space-x-3 text-slate-400">
+               <span className="h-px w-8 bg-slate-200" />
+               <p className="font-body text-[11px] tracking-widest uppercase italic">Confidential profiles available upon request</p>
+               <span className="h-px w-8 bg-slate-200" />
              </div>
              <Link href="/contact" className="inline-flex items-center space-x-4 bg-brand-gold text-brand-navy px-10 py-5 text-[10px] tracking-widest uppercase font-bold hover:bg-brand-navy hover:text-white transition-all shadow-xl group">
-                <span>Request Team Profiles</span>
+                <span>Request Comprehensive Team Biographies</span>
                 <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
              </Link>
-          </div>
+        </div>
         </div>
       </section>
 
